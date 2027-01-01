@@ -18,26 +18,22 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Setup Gradle
+        uses: gradle/gradle-build-action@v3
+        with:
+          gradle-version: '8.6'
 
       - name: Build Gravity Color Shift
         working-directory: 1_GravityColorShift
-        run: |
-          chmod +x gradlew 2>/dev/null || true
-          ./gradlew assembleDebug --no-daemon || gradle assembleDebug --no-daemon
+        run: gradle assembleDebug --no-daemon
 
       - name: Build Triporteur Rush
         working-directory: 2_TriporteurRush
-        run: |
-          chmod +x gradlew 2>/dev/null || true
-          ./gradlew assembleDebug --no-daemon || gradle assembleDebug --no-daemon
+        run: gradle assembleDebug --no-daemon
 
       - name: Build Magnet Pulse
         working-directory: 3_MagnetPulse
-        run: |
-          chmod +x gradlew 2>/dev/null || true
-          ./gradlew assembleDebug --no-daemon || gradle assembleDebug --no-daemon
+        run: gradle assembleDebug --no-daemon
 
       - name: Upload APKs
         uses: actions/upload-artifact@v4
